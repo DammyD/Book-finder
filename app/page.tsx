@@ -1,23 +1,21 @@
 import { Suspense } from "react";
 import { searchBooks } from "@/lib/openlibrary";
+import BookCard from "@/components/BookCard";
 
 async function Results() {
-  const books = await searchBooks("pride and prejudice", 10);
+  const books = await searchBooks("pride and prejudice", 12);
   return (
-    <ul className="mt-4 space-y-2">
+    <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
       {books.map((book) => (
-        <li key={book.id}>
-          {book.title} by {book.authors.join(", ") || "unknown"}: {book.access}
-        </li>
+        <BookCard key={book.id} book={book} />
       ))}
-    </ul>
+    </div>
   );
 }
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="text-2xl font-semibold">Book finder test</h1>
+    <main className="mx-auto w-full max-w-6xl p-4">
       <Suspense fallback={<p className="mt-4">Loading…</p>}>
         <Results />
       </Suspense>

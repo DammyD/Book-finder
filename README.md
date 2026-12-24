@@ -1,4 +1,5 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+[![Netlify Status](https://api.netlify.com/api/v1/badges/75e9ad71-3d39-4f33-924c-b3e634d416ac/deploy-status)](https://app.netlify.com/projects/book-finder-peppy-dodol-2a3d94/deploys)
 
 ## Getting Started
 

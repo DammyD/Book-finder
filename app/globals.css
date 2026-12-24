@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f6f1e7;
+  --foreground: #1c1b19;
+  --surface: #fffdf8;
+  --border: #ddd3c1;
+  --muted: #5f5a50;
+  --accent: #1e3a5f;
+  --accent-foreground: #ffffff;
+  --free: #2f6b4f;
+  --free-foreground: #ffffff;
+  --borrow: #9a5b0a;
+  --borrow-foreground: #ffffff;
+  --find: #4a463e;
+  --find-foreground: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #14110d;
+  --foreground: #ece6d9;
+  --surface: #1d1912;
+  --border: #3a3326;
+  --muted: #a89f8d;
+  --accent: #d4a73a;
+  --accent-foreground: #14110d;
+  --free: #5fb88a;
+  --free-foreground: #0f1f17;
+  --borrow: #e0a53a;
+  --borrow-foreground: #1a1206;
+  --find: #3a3326;
+  --find-foreground: #ece6d9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-free: var(--free);
+  --color-free-foreground: var(--free-foreground);
+  --color-borrow: var(--borrow);
+  --color-borrow-foreground: var(--borrow-foreground);
+  --color-find: var(--find);
+  --color-find-foreground: var(--find-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-heading: var(--font-lora);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
