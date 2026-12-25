@@ -55,12 +55,13 @@ function toBook(doc: OpenLibraryDoc): Book | undefined {
     };
 }
 
-export async function searchBooks(query: string, limit = 20): Promise<Book[]> {
+export async function searchBooks(query: string, limit = 20, sort = ""): Promise<Book[]> {  
     const params = new URLSearchParams({
         q: query,
         fields: "key,title,author_name,first_publish_year,cover_i,ebook_access",
         limit: String(limit),
     });
+      if (sort) params.set("sort", sort);
 
     const res = await fetch(`${BASE}/search.json?${params}`, {
         headers: requestHeaders(),

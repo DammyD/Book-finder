@@ -1,23 +1,23 @@
 import { Suspense } from "react";
-import { searchBooks } from "@/lib/openlibrary";
-import BookCard from "@/components/BookCard";
+import BookRow from "@/components/BookRow";
+import { getHomeRows } from "@/lib/rows";
 
-async function Results() {
-  const books = await searchBooks("pride and prejudice", 12);
+async function HomeRows() {
+  const rows = await getHomeRows();
   return (
-    <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-      {books.map((book) => (
-        <BookCard key={book.id} book={book} />
+    <>
+      {rows.map((row) => (
+        <BookRow key={row.id} {...row} />
       ))}
-    </div>
+    </>
   );
 }
 
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl p-4">
-      <Suspense fallback={<p className="mt-4">Loading…</p>}>
-        <Results />
+      <Suspense fallback={<p className="mt-8 text-muted">Loading shelves…</p>}>
+        <HomeRows />
       </Suspense>
     </main>
   );
