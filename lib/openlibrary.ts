@@ -55,24 +55,35 @@ function toBook(doc: OpenLibraryDoc): Book | undefined {
     };
 }
 
-export async function searchBooks(query: string, limit = 20, sort = ""): Promise<Book[]> {  
-    const params = new URLSearchParams({
-        q: query,
-        fields: "key,title,author_name,first_publish_year,cover_i,ebook_access",
-        limit: String(limit),
-    });
-      if (sort) params.set("sort", sort);
+export async function searchBooksPage(
+  query: string,
+  options: { limit?: number; sort?: string; page?: number } = {},
+): Promise<{ books: Book[]; total: number }> {
+  const { limit = 20, sort = "", page = 1 } = options;
 
-    const res = await fetch(`${BASE}/search.json?${params}`, {
-        headers: requestHeaders(),
-    });
-    if (!res.ok) throw new Error(`Open Library search failed with status ${res.status}`);
+  const params = new URLSearchParams({
+    q: query,
+    fields: "key,title,author_name,first_publish_year,cover_i,ebook_access,edition_count",
+    limit: String(limit),
+  });
+  if (sort) params.set("sort", sort);
+  if (page > 1) params.set("page", String(page));
 
-    const data = await res.json();
-    return (data.docs as OpenLibraryDoc[]).flatMap((doc) => {
-        const book = toBook(doc);
-        return book ? [book] : [];
-    });
+  const res = await fetch(`${BASE}/search.json?${params}`, { headers: requestHeaders() });
+  if (!res.ok) throw new Error(`Open Library search failed with status ${res.status}`);
+
+  const data = await res.json();
+  const books = (data.docs as OpenLibraryDoc[]).flatMap((doc) => {
+    const book = toBook(doc);
+    return book ? [book] : [];
+  });
+
+  return { books, total: data.numFound ?? data.num_found ?? books.length };
+}
+
+export async function searchBooks(query: string, limit = 20, sort = ""): Promise<Book[]> {
+  const { books } = await searchBooksPage(query, { limit, sort });
+  return books;
 }
 
 export function cleanQuery(input: string): string {

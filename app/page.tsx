@@ -7,8 +7,7 @@ async function HomeRows() {
   return (
     <>
       {rows.map((row) => (
-        <BookRow key={row.id} {...row} />
-      ))}
+<BookRow key={row.id} {...row} href={`/browse/${row.id}`} />      ))}
     </>
   );
 }

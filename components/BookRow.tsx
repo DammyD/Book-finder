@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BookCard from "@/components/BookCard";
 import type { Book } from "@/lib/openlibrary";
 
@@ -6,18 +7,29 @@ export default function BookRow({
   title,
   subtitle,
   books,
+  href,
 }: {
   id: string;
   title: string;
   subtitle?: string;
   books: Book[];
+  href?: string;
 }) {
   return (
     <section aria-labelledby={`${id}-heading`} className="mt-10">
-      <h2 id={`${id}-heading`} className="font-heading text-xl font-semibold">
-        {title}
-      </h2>
-      {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2 id={`${id}-heading`} className="font-heading text-xl font-semibold">
+            {title}
+          </h2>
+          {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
+        </div>
+        {href && (
+          <Link href={href} className="shrink-0 text-sm text-accent underline">
+            See all
+          </Link>
+        )}
+      </div>
 
       {books.length === 0 ? (
         <p className="mt-4 text-sm text-muted">We could not load this shelf right now.</p>
