@@ -186,3 +186,13 @@ export async function getBook(id: string): Promise<BookDetail | undefined> {
 
   return { ...book, description, subjects };
 }
+
+export async function getDescription(id: string): Promise<string | undefined> {
+  if (!/^OL\d+W$/.test(id)) return undefined;
+
+  const res = await fetch(`${BASE}/works/${id}.json`, { headers: requestHeaders() });
+  if (!res.ok) return undefined;
+
+  const work = (await res.json()) as OpenLibraryWork;
+  return cleanDescription(work.description);
+}

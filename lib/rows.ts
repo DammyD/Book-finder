@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
-import { searchBooks, searchBooksPage, type Book } from "@/lib/openlibrary";
-
+import { getDescription, searchBooks, searchBooksPage, type Book } from "@/lib/openlibrary";
 export const PAGE_SIZE = 24;
 
 const RECENT_FROM = 1995;
@@ -247,4 +246,32 @@ export async function getSectionPage(
   if (access === "borrow") query += " AND ebook_access:borrowable";
 
   return searchBooksPage(query, { limit: PAGE_SIZE, sort: section.sort, page });
+}
+
+export type FeaturedBook = Book & { description: string };
+
+export async function getFeaturedBooks(): Promise<FeaturedBook[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const candidates = await searchBooks(
+    "trending_score_hourly_sum:[1 TO *] AND readinglog_count:[4 TO *] AND language:eng",
+    30,
+    "trending",
+  );
+
+  const featured: FeaturedBook[] = [];
+  for (const book of candidates) {
+    if (featured.length >= 6) break;
+    if (!book.coverUrl) continue;
+
+    const description = await getDescription(book.id);
+    if (description && description.length > 80) {
+      featured.push({ ...book, description });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 900));
+  }
+
+  if (featured.length === 0) throw new Error("No featured books could be loaded");
+  return featured;
 }
