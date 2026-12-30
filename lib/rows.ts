@@ -3,6 +3,14 @@ import { searchBooks, searchBooksPage, type Book } from "@/lib/openlibrary";
 
 export const PAGE_SIZE = 24;
 
+const RECENT_FROM = 1995;
+const RECENT_TO = 2025;
+
+const MIXED = `(ebook_access:public OR (ebook_access:borrowable AND first_publish_year:[${RECENT_FROM} TO ${RECENT_TO}]))`;
+
+const SELF_DEVELOPMENT =
+  '(subject:"self-help" OR subject:"self-actualization" OR subject:"motivation (psychology)" OR subject:success OR subject:"personal development")';
+
 export type Section = {
   id: string;
   title: string;
@@ -11,6 +19,7 @@ export type Section = {
   sort?: string;
   home?: boolean;
   filterable?: boolean;
+  genre?: boolean;
 };
 
 export const sections: Section[] = [
@@ -54,15 +63,15 @@ export const sections: Section[] = [
   {
     id: "romance",
     title: "Romance",
-    subtitle: "Free to read",
-    query: "subject:romance AND ebook_access:public AND language:eng",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:romance AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
     sort: "random.daily",
   },
   {
     id: "self-development",
     title: "Self-development",
-    subtitle: "Borrow these with a free Open Library account",
-    query: 'subject:"self-help" AND ebook_access:borrowable AND language:eng',
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `${SELF_DEVELOPMENT} AND language:eng AND ${MIXED}`,
     sort: "random.daily",
   },
   {
@@ -72,6 +81,107 @@ export const sections: Section[] = [
     query: "ebook_access:public AND language:eng AND readinglog_count:[5 TO *]",
     sort: "random.daily",
     home: false,
+  },
+  {
+    id: "genre-fiction",
+    title: "Fiction",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:fiction AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-african-literature",
+    title: "African literature",
+    subtitle:
+      "Includes older books by European authors and some literary criticism, so read the description first",
+    query: '(subject:"african literature" OR subject:"african fiction") AND language:eng',
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-romance",
+    title: "Romance",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:romance AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-self-development",
+    title: "Self-development",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `${SELF_DEVELOPMENT} AND language:eng AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-biography",
+    title: "Biography",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:biography AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-history",
+    title: "History",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:history AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-business",
+    title: "Business",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:business AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-short-stories",
+    title: "Short stories",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:"short stories" AND language:eng AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-folklore",
+    title: "Folklore",
+    subtitle: "Free collections and books you can borrow",
+    query: "subject:folklore AND language:eng",
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
+  },
+  {
+    id: "genre-poetry",
+    title: "Poetry",
+    subtitle: "Free classics and recent reads you can borrow",
+    query: `subject:poetry AND language:eng AND readinglog_count:[5 TO *] AND ${MIXED}`,
+    sort: "random.daily",
+    home: false,
+    filterable: true,
+    genre: true,
   },
   {
     id: "borrow",
