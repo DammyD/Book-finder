@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BookCard from "@/components/BookCard";
+import RankedBookCard from "@/components/RankedBookCard";
 import type { Book } from "@/lib/openlibrary";
 
 export default function BookRow({
@@ -8,12 +9,14 @@ export default function BookRow({
   subtitle,
   books,
   href,
+  ranked = false,
 }: {
   id: string;
   title: string;
   subtitle?: string;
   books: Book[];
   href?: string;
+  ranked?: boolean;
 }) {
   return (
     <section aria-labelledby={`${id}-heading`} className="mt-10">
@@ -35,9 +38,9 @@ export default function BookRow({
         <p className="mt-4 text-sm text-muted">We could not load this shelf right now.</p>
       ) : (
         <ul className="mt-4 flex snap-x gap-4 overflow-x-auto pb-3">
-          {books.map((book) => (
+          {books.map((book, i) => (
             <li key={book.id} className="w-36 shrink-0 snap-start sm:w-40">
-              <BookCard book={book} />
+              {ranked ? <RankedBookCard book={book} rank={i + 1} /> : <BookCard book={book} />}
             </li>
           ))}
         </ul>

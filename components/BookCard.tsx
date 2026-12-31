@@ -1,7 +1,6 @@
 import type { Access, Book } from "@/lib/openlibrary";
 import Link from "next/link";
 import AccessBadge from "@/components/AccessBadge";
-// import type { Book } from "@/lib/openlibrary";
 
 const badge: Record<Access, { label: string; className: string }> = {
   free: { label: "Free", className: "bg-free text-free-foreground" },
@@ -15,7 +14,6 @@ export default function BookCard({ book }: { book: Book }) {
       <article>
         <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-border bg-surface transition-transform duration-200 group-hover:-translate-y-1">
           {book.coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={book.coverUrl}
               alt={`Cover of ${book.title}`}

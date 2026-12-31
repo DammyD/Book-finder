@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import BookRow from "@/components/BookRow";
 import FeaturedBanner from "@/components/FeaturedBanner";
-import { getFeaturedBooks, getHomeRows, type FeaturedBook } from "@/lib/rows";
+import { getFeaturedBooks, getHomeRows, getTopTen, type FeaturedBook } from "@/lib/rows";
+import type { Book } from "@/lib/openlibrary";
 
 async function Banner() {
   let books: FeaturedBook[] = [];
@@ -11,6 +12,25 @@ async function Banner() {
     return null;
   }
   return <FeaturedBanner books={books} />;
+}
+
+async function TopTenShelf() {
+  let books: Book[] = [];
+  try {
+    books = await getTopTen("weekly");
+  } catch {
+    return null;
+  }
+  return (
+    <BookRow
+      id="top-ten"
+      title="Top 10 this week"
+      subtitle="The most popular books on Open Library this week"
+      books={books}
+      href="/explore"
+      ranked
+    />
+  );
 }
 
 async function HomeRows() {
@@ -31,6 +51,9 @@ export default function Home() {
         fallback={<div aria-hidden="true" className="h-72 rounded-2xl border border-border bg-surface" />}
       >
         <Banner />
+      </Suspense>
+      <Suspense fallback={null}>
+        <TopTenShelf />
       </Suspense>
       <Suspense fallback={<p className="mt-8 text-muted">Loading shelves…</p>}>
         <HomeRows />

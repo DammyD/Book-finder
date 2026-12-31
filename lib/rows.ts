@@ -1,5 +1,13 @@
 import { cacheLife } from "next/cache";
-import { getDescription, searchBooks, searchBooksPage, type Book } from "@/lib/openlibrary";
+import {
+  getDescription,
+  getTrending,
+  searchBooks,
+  searchBooksPage,
+  type Book,
+  type TrendingPeriod,
+} from "@/lib/openlibrary"; 
+
 export const PAGE_SIZE = 24;
 
 const RECENT_FROM = 1995;
@@ -274,4 +282,11 @@ export async function getFeaturedBooks(): Promise<FeaturedBook[]> {
 
   if (featured.length === 0) throw new Error("No featured books could be loaded");
   return featured;
+}
+
+export async function getTopTen(period: TrendingPeriod): Promise<Book[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return getTrending(period, 10);
 }

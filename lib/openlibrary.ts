@@ -78,7 +78,7 @@ export async function searchBooksPage(
     return book ? [book] : [];
   });
 
-  return { books, total: data.numFound ?? data.num_found ?? books.length };
+  return { books: dedupeBooks(books), total: data.numFound ?? data.num_found ?? books.length };
 }
 
 export async function searchBooks(query: string, limit = 20, sort = ""): Promise<Book[]> {
@@ -195,4 +195,60 @@ export async function getDescription(id: string): Promise<string | undefined> {
 
   const work = (await res.json()) as OpenLibraryWork;
   return cleanDescription(work.description);
+}
+
+export type TrendingPeriod = "daily" | "weekly" | "monthly";
+
+export async function getTrending(period: TrendingPeriod, limit = 10): Promise<Book[]> {
+  const res = await fetch(`${BASE}/trending/${period}.json?limit=${limit}`, {
+    headers: requestHeaders(),
+  });
+  if (!res.ok) throw new Error(`Open Library trending failed with status ${res.status}`);
+
+  const data = await res.json();
+  const books = ((data.works ?? []) as OpenLibraryDoc[]).flatMap((doc) => {
+    const book = toBook(doc);
+    return book ? [book] : [];
+  });
+  return dedupeBooks(books);
+}
+
+const accessRank: Record<Access, number> = { free: 2, borrow: 1, none: 0 };
+
+function dedupeKey(book: Book): string | undefined {
+  const author = book.authors[0];
+  if (!author) return undefined;
+  const title = normalizeText(book.title.replace(/&/g, " and ")).replace(/^the /, "");
+  return `${title}|${normalizeText(author)}`;
+}
+
+function isBetter(candidate: Book, current: Book): boolean {
+  if (accessRank[candidate.access] !== accessRank[current.access]) {
+    return accessRank[candidate.access] > accessRank[current.access];
+  }
+  const candidateCover = candidate.coverId ? 1 : 0;
+  const currentCover = current.coverId ? 1 : 0;
+  if (candidateCover !== currentCover) return candidateCover > currentCover;
+  return (candidate.editionCount ?? 0) > (current.editionCount ?? 0);
+}
+
+export function dedupeBooks(books: Book[]): Book[] {
+  const positions = new Map<string, number>();
+  const result: Book[] = [];
+
+  for (const book of books) {
+    const key = dedupeKey(book);
+    if (!key) {
+      result.push(book);
+      continue;
+    }
+    const at = positions.get(key);
+    if (at === undefined) {
+      positions.set(key, result.length);
+      result.push(book);
+    } else if (isBetter(book, result[at])) {
+      result[at] = book;
+    }
+  }
+  return result;
 }
