@@ -220,7 +220,8 @@ export async function getHomeRows(): Promise<LoadedRow[]> {
     let books: Book[] = [];
     try {
       books = await searchBooks(section.query, 18, section.sort ?? "");
-    } catch {
+    } catch (error) {
+      console.error("Shelf failed to load:", section.id, error);
       books = [];
     }
     loaded.push({

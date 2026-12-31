@@ -9,7 +9,8 @@ const navLinks = [
   { href: "/browse/borrow", label: "Borrow" },
   { href: "/browse/african-folktales", label: "African folktales" },
   { href: "/genres", label: "Genres" },
-    { href: "/explore", label: "Explore" },
+  { href: "/explore", label: "Explore" },
+  { href: "/shelf", label: "My shelf" },
 ];
 
 export default function SiteHeader() {

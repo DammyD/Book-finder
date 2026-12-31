@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import AccessBadge from "@/components/AccessBadge";
 import WhereToGet from "@/components/WhereToGet";
 import { coverUrl, getBook, type BookDetail } from "@/lib/openlibrary";
+import SaveButton from "@/components/SaveButton";
 
 export default function BookPage({ params }: { params: Promise<{ id: string }> }) {
   return (
@@ -31,7 +32,6 @@ async function BookDetails({ params }: { params: Promise<{ id: string }> }) {
     <article className="mt-8 grid gap-8 md:grid-cols-[260px_1fr]">
       <div className="aspect-[2/3] w-full max-w-[260px] overflow-hidden rounded-xl border border-border bg-surface">
         {book.coverId ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={coverUrl(book.coverId, "L")}
             alt={`Cover of ${book.title}`}
@@ -51,7 +51,7 @@ async function BookDetails({ params }: { params: Promise<{ id: string }> }) {
           {book.authors.join(", ") || "Unknown author"}
           {book.firstPublishYear ? ` · first published ${book.firstPublishYear}` : ""}
         </p>
-
+        <SaveButton book={book} />
         {book.description ? (
           <p className="mt-6 whitespace-pre-line leading-relaxed">{book.description}</p>
         ) : (

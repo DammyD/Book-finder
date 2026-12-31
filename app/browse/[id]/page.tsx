@@ -69,11 +69,10 @@ async function BrowseContent({ params, searchParams }: Props) {
               key={tab.key}
               href={pageHref(section.id, 1, tab.key)}
               aria-current={access === tab.key ? "page" : undefined}
-              className={`rounded-full border px-4 py-2 text-sm ${
-                access === tab.key
+              className={`rounded-full border px-4 py-2 text-sm ${access === tab.key
                   ? "border-accent bg-accent text-accent-foreground"
                   : "border-border bg-surface hover:border-accent"
-              }`}
+                }`}
             >
               {tab.label}
             </Link>
